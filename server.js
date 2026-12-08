@@ -9,6 +9,11 @@ const app = express();
 const server = http.createServer(app);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+// 配信・視聴中のスリープ防止テスト用
+app.get("/keepalive", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.type("text/plain").send("ok");
+});
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
