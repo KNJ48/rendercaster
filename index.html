@@ -1244,6 +1244,66 @@ $("stopButton").addEventListener(
 );
 
 /* ========================================
+   配信・視聴中のHTTPアクセス
+======================================== */
+let keepAliveTimer = null;
+
+function isCastingOrWatching() {
+  return (
+    !$("stopButton").disabled ||
+    !$("leaveButton").disabled
+  );
+}
+
+function sendKeepAlive() {
+  if (!isCastingOrWatching()) return;
+
+  fetch("/keepalive", {
+    method: "GET",
+    cache: "no-store"
+  }).catch(error => {
+    console.warn("Keepaliveに失敗:", error);
+  });
+}
+
+function updateKeepAlive() {
+  if (isCastingOrWatching()) {
+    if (keepAliveTimer === null) {
+      sendKeepAlive();
+
+      keepAliveTimer = setInterval(
+        sendKeepAlive,
+        3 * 60 * 1000
+      );
+    }
+  } else if (keepAliveTimer !== null) {
+    clearInterval(keepAliveTimer);
+    keepAliveTimer = null;
+  }
+}
+
+const keepAliveObserver = new MutationObserver(
+  updateKeepAlive
+);
+
+for (const id of ["stopButton", "leaveButton"]) {
+  keepAliveObserver.observe($(id), {
+    attributes: true,
+    attributeFilter: ["disabled"]
+  });
+}
+
+// 背景タブから戻ったときにも確認する
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    updateKeepAlive();
+    sendKeepAlive();
+  }
+});
+
+updateKeepAlive();
+
+/* ========================================
    JavaScript読み込み
 ======================================== */
 
