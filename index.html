@@ -926,14 +926,8 @@ function connectRoomSocket(targetMode) {
 
     renderAllRooms();
 
-    clearTimeout(
-      roomReconnectTimers[targetMode]
-    );
-
-    roomReconnectTimers[targetMode] =
-      setTimeout(() => {
-        connectRoomSocket(targetMode);
-      }, 3000);
+    clearTimeout(roomReconnectTimers[targetMode]);
+    roomReconnectTimers[targetMode] = null;
   };
 
   socket.onerror = () => {
