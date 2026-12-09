@@ -153,11 +153,11 @@ function connect() {
     stopSender(false);
     stopReceiver(false);
 
-    status("サーバーとの接続が切断されました");
-
     clearTimeout(reconnectTimer);
-
-    reconnectTimer = setTimeout(connect, 3000);
+    status(
+      "サーバーとの接続が切断されました。\n" +
+      "使うときは「一覧・接続を更新」を押してください。"
+    );
   };
 
   socket.onerror = () => {
