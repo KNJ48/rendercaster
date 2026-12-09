@@ -3352,7 +3352,9 @@ updatePreview();
 setInterval(updateStats, 1000);
 
 setInterval(() => {
-  signal({ type: "ping" });
+  if (role === "sender" || role === "receiver") {
+    signal({ type: "ping" });
+  }
 }, 15000);
 
 })();
