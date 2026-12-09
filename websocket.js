@@ -493,11 +493,11 @@ function connect() {
     stopSender(false);
     stopReceiver(false);
 
-    status("WebSocket切断。3秒後に再接続します");
-
     clearTimeout(reconnectTimer);
-
-    reconnectTimer = setTimeout(connect, 3000);
+    status(
+      "WebSocketが切断されました。\n" +
+      "使うときは「一覧・接続を更新」を押してください。"
+    );
   };
 
   socket.onerror = () => {
